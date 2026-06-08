@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Black Swan Trapper — VTP"
+version = "1.0.0"
+id = "artifacts/vtp-game"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25174
+
+[services.development]
+run = "pnpm --filter @workspace/vtp-game run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vtp-game", "run", "build" ]
+publicDir = "artifacts/vtp-game/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25174"
+BASE_PATH = "/"

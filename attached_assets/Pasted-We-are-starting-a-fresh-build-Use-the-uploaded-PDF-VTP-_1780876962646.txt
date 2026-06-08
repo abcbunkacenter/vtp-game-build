@@ -1,0 +1,213 @@
+We are starting a fresh build.
+
+Use the uploaded PDF `VTP_Game_Replit_Fresh_Build_Brief.pdf` as the master instruction document.
+
+Use the uploaded Black Swan VTP hero image as the primary visual reference and first-screen identity.
+
+This project is no longer a conventional website.
+
+Build this as a browser-based 3D game interface for:
+
+Black Swan Trapper — Volatility Transmission Protocol
+
+Starting gate:
+Use the 3D Game direction.
+
+Primary objective:
+Create the first playable visual shell of the Volatility Transmission Protocol game.
+
+Do not build the full world yet.
+
+Do not connect live market APIs.
+
+Do not create real-money trading functionality.
+
+Do not add broker integration.
+
+Do not add authentication.
+
+Do not add a database yet.
+
+Do not overbuild.
+
+Use mock data only.
+
+Required technical direction:
+
+* React
+* TypeScript
+* Vite
+* TailwindCSS
+* Three.js
+* React Three Fiber
+* Modular component architecture
+* Mock volatility-state data
+
+First build goal:
+Create a cinematic game-first opening screen and control-center shell based on the uploaded Black Swan VTP hero image.
+
+The first screen should feel like entering a living volatility command chamber, not a normal website landing page.
+
+The system should include these core visual/game systems:
+
+1. Black Swan centerpiece
+   The Black Swan is the central operating symbol of the game.
+
+2. Volatility Transmission Protocol Control Center
+   Create a futuristic command-dashboard interface inspired by the uploaded graphic.
+
+3. Five VTP elemental states
+   Include the five states as core game-state anchors:
+
+* ◯ Still Water
+* 〰️ Rising Wind
+* ◒ Split Tide
+* ⟳ Unity Storm
+* ◎ Apex Void
+
+For the first mock state, use:
+Current State: ◒ Split Tide
+
+4. Four Greeks
+   Display the four Greek channels:
+
+* Δ Delta
+* Γ Gamma
+* Θ Theta
+* ϑ Vega
+
+These should function visually as game telemetry channels.
+
+5. Four homeostasis quadrants
+   Display:
+
+* Physical
+* Emotional
+* Mental
+* Spiritual
+
+These represent the player’s internal equilibrium system.
+
+6. Mock volatility dashboard
+   Create mock tiles for:
+
+* VOLI
+* VIX
+* VVIX
+* SKEW
+* HYG
+* TLT
+* DX
+* IWM
+* SMH
+* BNO
+* GLD
+
+No live data yet.
+
+7. Protocol status panel
+   Include mock status indicators:
+
+* Gamma Sword: Active
+* Shadow Flow: Detected
+* Theta Net: Restricted
+* Position Size: Locked
+* Margin Shield: Preserve
+
+8. Session timeline
+   Create a global session timeline:
+
+* Tokyo 22:30
+* London 14:30
+* New York 09:30
+
+Use meaningful city icons or simple stylized financial-center markers.
+
+9. First 3D realm placeholder
+   Create the initial 3D world space:
+   Still Water Basin
+
+This can be simple for now:
+
+* dark reflective floor
+* mist/fog
+* floating particles
+* subtle glowing rings
+* calm but mysterious atmosphere
+* camera-ready scene
+
+10. Navigation / interaction
+    Initial buttons:
+
+* Enter Control Center
+* Enter Still Water Basin
+* View Protocol States
+
+These can change panels or move camera view for now.
+
+Do not build paper trading yet.
+
+Do not build BPT mechanics yet.
+
+Do not build multiplayer yet.
+
+Do not build login yet.
+
+Do not build payments yet.
+
+Build order:
+
+Phase 1:
+Set up the clean React + TypeScript + Vite + Tailwind + Three.js / React Three Fiber structure.
+
+Phase 2:
+Create the opening Black Swan VTP game shell using the uploaded image as visual inspiration.
+
+Phase 3:
+Create the mock VTP Control Center overlay.
+
+Phase 4:
+Create the Still Water Basin 3D placeholder scene.
+
+Phase 5:
+Connect mock game state so changing the current VTP state can alter visual atmosphere.
+
+For now, all data should be local mock data.
+
+Important design instruction:
+This must feel like a futuristic volatility game interface, not a financial website.
+
+The aesthetic should be:
+
+* dark
+* cinematic
+* mysterious
+* premium
+* cosmic
+* mist-filled
+* quantum-field inspired
+* Black Swan Trapper branded
+
+Language:
+Use English only for now.
+
+Do not add Japanese language or multilingual copy yet.
+
+A language kit will be added later.
+
+After implementation:
+
+1. Run the project preview.
+2. Confirm the opening screen renders.
+3. Confirm the 3D scene renders.
+4. Confirm the mock VTP dashboard renders.
+5. Run the type check.
+6. Report exact files created.
+7. Report any errors clearly.
+
+Control mantra:
+Game first, website later.
+Mock first, live later.
+Control center first, paper trading later.
+Still Water Basin first, full world later.
+Behavior first, profit later.

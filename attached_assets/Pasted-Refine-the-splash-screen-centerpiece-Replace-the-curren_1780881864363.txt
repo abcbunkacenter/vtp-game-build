@@ -1,0 +1,105 @@
+Refine the splash screen centerpiece.
+
+Replace the current vague pulsating purple orb with a **pulsating Black Swan field core**.
+
+Do not rebuild the app.
+Do not change the overall splash layout.
+Do not add new features.
+Do not add APIs, authentication, database, or broker integration.
+Do not publish yet.
+
+## Core objective
+
+The centerpiece should now be a **Black Swan floating inside a radiating orb-like field**.
+
+It should feel like:
+
+* the living symbol of Black Swan Trapper
+* the energetic heart of Volatility Transmission Protocol
+* a mysterious nonlinear intelligence
+* a floating field being, not a flat icon
+
+## Important design instruction
+
+Do not use a cartoon swan.
+Do not use a flat logo pasted into the middle.
+Do not make the swan too literal or too decorative.
+
+The swan should be:
+
+* elegant
+* dark
+* slightly silhouetted
+* softly illuminated
+* floating
+* centered inside the sphere
+* surrounded by a restrained halo / aura
+
+## Visual requirements
+
+1. Replace orb with Black Swan centerpiece
+
+   * a graceful black swan form at the center
+   * visible neck/head silhouette
+   * body softly visible, not overly detailed
+   * swan should feel suspended in the field
+
+2. Make the swan appear to float inside the orb
+
+   * keep a circular field boundary or energy sphere around her
+   * use a glowing violet/purple atmospheric shell
+   * use subtle mist and soft inner glow
+   * use faint orbital rings or halo arcs
+   * make the swan appear embedded within the field, not pasted on top of it
+
+3. Halo behavior
+
+   * a restrained radiating halo around the swan
+   * softly pulsating
+   * breathing glow
+   * elegant, not flashy
+   * should represent the Volatility Transmission Protocol energy field
+
+4. Color logic
+   Keep the current restrained palette:
+
+   * near-black background
+   * violet / amethyst field glow
+   * soft lavender halo
+   * minimal cyan accents if needed
+   * muted gold only in tiny supporting details
+
+   The swan itself should stay dark, with subtle rim lighting from the purple field.
+
+5. Atmosphere
+
+   * central field should feel alive
+   * subtle mist
+   * subtle particles
+   * quiet pulse
+   * mysterious gravitational center
+   * do not clutter the screen
+
+6. Preserve readability
+   Keep the title block on the left readable.
+   Keep the three portal cards on the right readable.
+   Do not let the centerpiece overpower the typography or buttons.
+
+7. Motion suggestion
+   Use very subtle motion only:
+
+   * slow pulse of halo
+   * slight glow breathing
+   * tiny particle drift
+   * optional very subtle swan float effect
+   * no dramatic animation
+
+## Build objective
+
+Turn the center of the splash page into a **Black Swan inside a pulsating field sphere**, so the gateway feels like the true energetic entrance into Volatility Transmission Protocol.
+
+Visual law:
+Black Swan within the field.
+Halo around the swan.
+Quiet pulse.
+No clutter.

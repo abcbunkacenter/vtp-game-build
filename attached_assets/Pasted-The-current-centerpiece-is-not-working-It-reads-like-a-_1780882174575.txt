@@ -1,0 +1,134 @@
+The current centerpiece is not working.
+
+It reads like a vague icon inside a bubble, not like the living heart of Volatility Transmission Protocol.
+
+We need to redesign the centerpiece using a stronger visual metaphor.
+
+Do not rebuild the splash layout.
+Keep:
+
+* title block on the left
+* three portal cards on the right
+* spacious Wabi Sabi composition
+
+Do not add APIs, auth, database, or broker integration.
+Do not publish yet.
+
+## New centerpiece direction
+
+Replace the current swan-in-bubble treatment with this:
+
+**Black Swan floating on a rippling midnight pond inside a pulsating energy sphere.**
+
+This is the core visual metaphor.
+
+### Required centerpiece qualities
+
+1. The sphere must be larger and more important.
+   It should act as the main energetic anchor of the screen.
+
+2. The Black Swan must be clearly recognizable.
+   It should have:
+
+   * elegant neck curve
+   * readable swan head silhouette
+   * floating body form
+   * dark swan appearance
+   * subtle purple rim lighting
+   * calm, graceful posture
+
+3. The swan should appear to float on a dark rippling pond inside the sphere.
+   This is very important.
+   The pond should be visible as a subtle circular reflective surface or ripple plane beneath the swan.
+
+4. The sphere should not be a flat orb.
+   It should feel like a living field:
+
+   * pulsating
+   * breathing
+   * softly radiant
+   * layered with haze
+   * dimensional
+   * mysterious
+
+5. Add a restrained halo and field energy around the swan.
+   Use:
+
+   * soft radiating halo
+   * subtle orbital arcs
+   * faint field lines
+   * delicate particles
+   * quiet mist
+   * no clutter
+
+6. The center should feel like:
+
+   * a nonlinear portal
+   * a quantum field node
+   * the living symbol of Black Swan Trapper
+   * the energetic heart of Volatility Transmission Protocol
+
+## Color direction
+
+Keep the premium dark palette, but refine it.
+
+Use:
+
+* `#05060B` Obsidian Black
+* `#090C14` Deep Blue-Black
+* `#6E45FF` Deep Amethyst
+* `#8F6BFF` Violet Glow
+* `#B7A3FF` Soft Lavender Haze
+* `#2BC7D9` Quiet Cyan (minimal use)
+* `#B59643` Muted Brass (tiny accent use only)
+* `#F4F2EE` Soft White
+* `#A6ACB8` Cool Gray
+
+The swan remains near-black with subtle violet edge lighting.
+
+## Important style rules
+
+Do not make the swan a flat icon.
+Do not make it cartoonish.
+Do not make it a pasted logo.
+Do not make the orb tiny.
+Do not make the scene cluttered.
+Do not overload with neon.
+
+The desired feeling is:
+
+* elegant
+* mysterious
+* cinematic
+* premium
+* alive
+* restrained
+* Wabi Sabi quantum field
+
+## Responsive rule
+
+This centerpiece must remain readable on:
+
+* desktop
+* tablet
+* mobile
+
+On smaller devices:
+
+* simplify particle count
+* simplify field detail
+* keep the swan silhouette readable
+* keep the sphere visually strong
+* do not shrink it into ambiguity
+
+## Build objective
+
+Turn the centerpiece into a large living Black Swan field core:
+a recognizable black swan floating on a rippling dark pond inside a pulsating violet energy sphere with a halo around her.
+
+Visual law:
+Recognizable swan.
+Visible ripple pond.
+Breathing sphere.
+Quiet field energy.
+No clutter.

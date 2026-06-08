@@ -1,0 +1,99 @@
+Use the uploaded Black Swan mandala image as the new opening-motif composition reference.
+
+Do not copy it literally as a full dashboard screen.
+
+Use it as the compositional and atmospheric reference for the splash / gateway page.
+
+We are shifting the opening screen into a more symmetrical, ceremonial, featured-centerpiece design.
+
+Do not rebuild the app.
+Do not add new backend features.
+Do not add APIs.
+Do not add authentication.
+Do not add database.
+Do not add broker integration.
+Do not publish yet.
+
+## Design objective
+
+The opening screen should now be built around a **strong symmetrical Black Swan centerpiece**, inspired by the uploaded reference image.
+
+This should feel like:
+
+* the energetic heart of Volatility Transmission Protocol
+* a sacred geometry field
+* a luminous control mandala
+* a ceremonial threshold into the game world
+
+## Important instruction
+
+Do not reproduce the full reference image literally.
+Do not make the splash as dense as the reference.
+Do not turn the splash into a dashboard.
+
+Instead, extract the reference image’s core design principles:
+
+* symmetrical composition
+* large featured Black Swan at center
+* circular radiating field geometry
+* orbiting channel structure
+* luminous energy lines
+* strong field authority
+* premium cosmic atmosphere
+
+## Required splash redesign
+
+1. Make the layout symmetrical.
+
+2. Make the Black Swan the clear featured centerpiece.
+
+3. Place the swan inside a large glowing field mandala:
+
+   * circular geometry
+   * halo rings
+   * luminous orbit lines
+   * energetic field arcs
+   * subtle particles
+   * restrained mist
+
+4. Use the center motif as the primary visual focus of the opening page.
+
+5. Reduce clutter compared to the reference.
+   Keep only essential opening-page content.
+
+6. Keep English only.
+   Do not use Japanese text anywhere in the UI at this stage.
+
+7. Integrate the three primary entrance actions cleanly into the opening motif:
+
+   * Enter Control Center
+   * Enter Still Water Basin
+   * View Protocol States
+
+8. The three entrances should feel like elegant access gates, not generic buttons.
+
+9. Keep the page atmospheric, cinematic, premium, and readable on all devices.
+
+10. Do not include full volatility dashboard panels on the splash page.
+    Those belong after entry.
+
+## Suggested structure
+
+* Top: Black Swan Trapper branding
+* Center: large symmetrical Black Swan field motif
+* Around center: simplified quadrant / Greek energy nodes or orbit hints
+* Lower center: three entrance gates
+* Background: deep dark cosmic field with restrained radiance
+
+## Visual rules
+
+* strong centerpiece
+* symmetrical balance
+* no clutter
+* no tiny information overload
+* no pasted logo feeling
+* no generic sci-fi template feeling
+
+## Build objective
+
+Turn the splash page into a symmetrical Black Swan gateway inspired by the uploaded reference image, with the Black Swan mandala as the opening motif and the three game entrances integrated elegantly into the composition.

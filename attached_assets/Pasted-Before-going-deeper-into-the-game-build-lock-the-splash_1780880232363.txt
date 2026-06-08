@@ -1,0 +1,146 @@
+Before going deeper into the game build, lock the splash-page design system.
+
+The current structure is close, but the centerpiece is still too vague and the visual system is not yet fully defined.
+
+We need to finalize:
+
+1. centerpiece behavior
+2. color palette
+3. font protocol
+4. responsive layout rules
+
+Do not rebuild the app.
+Do not add APIs.
+Do not add database.
+Do not add authentication.
+Do not add broker integration.
+Do not publish yet.
+
+## Design correction
+
+The centerpiece should become a clear pulsating quantum-field sphere.
+
+It should not be a vague glow or tiny dot.
+
+It should feel like:
+
+* an energy nucleus
+* a gravity well
+* a living field core
+* the portal into Volatility Transmission Protocol
+
+### Centerpiece requirements
+
+* purple / violet gradient sphere
+* softly pulsating
+* layered glow
+* subtle mist
+* restrained field halo
+* one or two elegant orbital arcs
+* calm breathing animation
+* no clutter
+* no arcade neon overload
+
+## Lock the color system
+
+Use this palette:
+
+### Base
+
+* `#05060B` Obsidian Black
+* `#0A0D18` Deep Void Indigo
+* `#121026` Midnight Violet Shadow
+
+### Primary field color
+
+* `#8B5CF6` Core Violet
+* `#6D3CF0` Deep Amethyst
+* `#B794F6` Soft Lavender Glow
+
+### Secondary accent
+
+* `#22C7E8` Quiet Cyan
+
+### Gold accent
+
+* `#B89A3C` Muted Brass Gold
+
+### Text
+
+* `#F3F2EF` Soft White
+* `#A8ABB8` Cool Gray Text
+* `#666B7A` Metadata Gray
+
+Color ratio:
+
+* 70% dark base
+* 20% violet field atmosphere
+* 8% soft white typography
+* 2% accent colors
+
+Do not overuse cyan or gold.
+
+## Lock the font system
+
+Use only:
+
+* Space Grotesk or Sora for display/headlines
+* Inter for UI/body/cards
+
+Do not introduce more fonts.
+
+Typography rules:
+
+* strong hero title
+* clear spacing
+* elegant tracking on micro-labels
+* readable helper text
+* premium, minimal, modern feel
+
+## Responsive rules
+
+Desktop:
+
+* title left
+* field core center
+* portal cards right
+
+Tablet:
+
+* preserve hierarchy
+* reduce field complexity slightly
+* stack cards cleanly
+
+Mobile:
+
+* simpler field
+* cards stacked full width
+* strong tap targets
+* reduced particles and animation
+* no tiny text
+
+Do not scale everything down blindly.
+Simplify the visual field on smaller devices.
+
+## Keep the current content structure
+
+Keep:
+
+* Enter Control Center
+* Enter Still Water Basin
+* View Protocol States
+
+## Build objective
+
+Refine the splash page into a premium quantum-field threshold with:
+
+* one clear pulsating sphere at the center
+* a locked color palette
+* a locked font protocol
+* a responsive multi-device layout system
+
+Visual law:
+One title.
+One field core.
+Three doors.
+One breath.

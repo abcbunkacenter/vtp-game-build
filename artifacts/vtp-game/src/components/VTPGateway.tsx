@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useGameStore } from '../engine/vtpGameStore';
 import { motion } from 'framer-motion';
 
-function QuantumFieldBackground() {
+/* ─── Background field canvas ─────────────────────────────────────────────── */
+
+function FieldBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -11,287 +13,285 @@ function QuantumFieldBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
+    let raf: number;
+    const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; };
     resize();
     window.addEventListener('resize', resize);
 
-    // Sparse stars — in the outer regions
-    const STAR_COUNT = 55;
-    const stars = Array.from({ length: STAR_COUNT }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 0.3 + Math.random() * 1.1,
+    // Sparse outer stars only
+    const stars = Array.from({ length: 48 }, () => ({
+      x: Math.random(), y: Math.random(),
+      r: 0.3 + Math.random() * 0.9,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.003 + Math.random() * 0.005,
+      spd: 0.004 + Math.random() * 0.005,
     }));
 
-    // Drifting particles — concentrated in the center band
-    const PARTICLE_COUNT = 45;
-    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-      // x in center band (0.25 to 0.75)
-      x: 0.25 + Math.random() * 0.5,
-      y: 0.1 + Math.random() * 0.8,
-      r: 0.5 + Math.random() * 1.2,
-      vx: (Math.random() - 0.5) * 0.00025,
-      vy: -0.00008 - Math.random() * 0.00015,
-      life: Math.random(),
-      lifeSpeed: 0.0015 + Math.random() * 0.002,
-      color: Math.random() > 0.6 ? 'cyan' : 'purple',
+    // Faint waveform lines across the full width, low opacity
+    const waves = Array.from({ length: 6 }, (_, i) => ({
+      y: 0.18 + i * 0.13, phase: i * 1.1,
+      freq: 0.9 + Math.random() * 0.7, amp: 0.006 + Math.random() * 0.009, spd: 0.15,
     }));
 
-    // Waveform interference lines in center
-    const waveLines = Array.from({ length: 7 }, (_, i) => ({
-      y: 0.2 + i * 0.1,
-      phase: i * 0.95,
-      freq: 1.0 + Math.random() * 0.8,
-      amp: 0.008 + Math.random() * 0.014,
-      speed: 0.18 + Math.random() * 0.12,
-    }));
-
-    // Mist wisps — soft ellipses drifting in center band
-    const MIST_COUNT = 8;
-    const mists = Array.from({ length: MIST_COUNT }, () => ({
-      x: 0.2 + Math.random() * 0.6,
-      y: 0.25 + Math.random() * 0.5,
-      rx: 0.08 + Math.random() * 0.14,
-      ry: 0.04 + Math.random() * 0.07,
-      phase: Math.random() * Math.PI * 2,
-      drift: (Math.random() - 0.5) * 0.0001,
-    }));
-
-    // One large imperfect arc
-    let arcAngle = 0;
     let t = 0;
-
     const draw = () => {
-      t += 0.012;
-      arcAngle += 0.00016;
+      t += 0.011;
+      const { width: W, height: H } = canvas;
 
-      const W = canvas.width;
-      const H = canvas.height;
-
-      // Gravity well is center of the canvas
-      const gwx = W * 0.5;
-      const gwy = H * 0.5;
-      const arcR = Math.min(W, H) * 0.37;
-      const breathe = Math.sin(t * 0.38) * 0.5 + 0.5;
-
-      // Clear to deep near-black
-      ctx.fillStyle = '#060410';
+      ctx.fillStyle = '#05060B';
       ctx.fillRect(0, 0, W, H);
 
-      // Vignette — darken edges, open center
-      const vignette = ctx.createRadialGradient(gwx, gwy, 0, gwx, gwy, Math.max(W, H) * 0.75);
-      vignette.addColorStop(0, 'transparent');
-      vignette.addColorStop(0.55, 'rgba(4,2,12,0.18)');
-      vignette.addColorStop(1, 'rgba(2,1,8,0.78)');
-      ctx.fillStyle = vignette;
+      // Vignette
+      const vig = ctx.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, Math.max(W, H) * .75);
+      vig.addColorStop(0, 'transparent');
+      vig.addColorStop(1, 'rgba(2,1,10,0.8)');
+      ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
 
-      // Soft violet energy haze — the ambient quantum field core
-      const hazeR = Math.min(W, H) * 0.42;
-      const haze = ctx.createRadialGradient(gwx, gwy, 0, gwx, gwy, hazeR);
-      haze.addColorStop(0, `rgba(110,75,185,${0.06 + breathe * 0.04})`);
-      haze.addColorStop(0.4, `rgba(80,50,140,${0.04 + breathe * 0.02})`);
-      haze.addColorStop(1, 'transparent');
-      ctx.fillStyle = haze;
-      ctx.beginPath();
-      ctx.arc(gwx, gwy, hazeR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Mist wisps — drifting soft blobs in center band
-      mists.forEach((m, i) => {
-        m.x += m.drift;
-        if (m.x < 0.15 || m.x > 0.85) m.drift *= -1;
-        const phase = t * 0.5 + m.phase;
-        const mx = m.x * W;
-        const my = m.y * H + Math.sin(phase) * H * 0.018;
-        const rx = m.rx * W;
-        const ry = m.ry * H;
-        const alpha = (0.022 + Math.sin(phase + i) * 0.01) * (1 - Math.abs(m.x - 0.5) * 1.2);
-
-        ctx.save();
-        ctx.translate(mx, my);
-        ctx.scale(1, ry / rx);
-        const mg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-        const col = i % 3 === 0 ? '70,180,200' : '130,90,210';
-        mg.addColorStop(0, `rgba(${col},${Math.max(0, alpha)})`);
-        mg.addColorStop(1, 'transparent');
-        ctx.fillStyle = mg;
+      // Stars
+      stars.forEach(s => {
+        const a = 0.07 + Math.sin(t * s.spd * 7 + s.phase) * 0.05;
         ctx.beginPath();
-        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200,195,235,${a})`;
         ctx.fill();
-        ctx.restore();
       });
 
-      // Waveform interference lines — center-weighted, fade toward edges
-      waveLines.forEach((line) => {
-        const y = line.y * H;
+      // Waveforms — fade out toward edges
+      waves.forEach(w => {
         ctx.beginPath();
         for (let x = 0; x <= W; x += 5) {
-          const normX = x / W;
-          // fade out toward left and right thirds
-          const edgeFade = Math.min(normX * 4, 1) * Math.min((1 - normX) * 4, 1);
-          const wave = Math.sin(normX * Math.PI * line.freq * 3 + t * line.speed + line.phase) * line.amp * H;
-          if (x === 0) ctx.moveTo(x, y + wave);
-          else ctx.lineTo(x, y + wave);
+          const nx = x / W;
+          const fade = Math.min(nx * 5, 1) * Math.min((1 - nx) * 5, 1);
+          const y = w.y * H + Math.sin(nx * Math.PI * w.freq * 4 + t * w.spd + w.phase) * w.amp * H;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(100,75,175,${0.05 * (0.8 + breathe * 0.2)})`;
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(110,80,185,0.045)`;
+        ctx.lineWidth = 0.7;
         ctx.stroke();
       });
 
-      // Stars — outer regions, quiet presence
-      stars.forEach((s) => {
-        const alpha = 0.08 + Math.sin(t * s.speed * 6 + s.phase) * 0.06;
-        ctx.beginPath();
-        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(200,195,230,${alpha})`;
-        ctx.fill();
-      });
-
-      // Drifting particles — center band
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life += p.lifeSpeed;
-        if (p.life > 1 || p.y < 0 || p.x < 0.1 || p.x > 0.9) {
-          p.life = 0;
-          p.x = 0.25 + Math.random() * 0.5;
-          p.y = 0.5 + Math.random() * 0.4;
-          p.vy = -0.00008 - Math.random() * 0.00015;
-          p.vx = (Math.random() - 0.5) * 0.00025;
-        }
-        const alpha = Math.sin(p.life * Math.PI) * 0.5;
-        const col = p.color === 'cyan' ? '80,200,220' : '140,95,220';
-        ctx.beginPath();
-        ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${col},${alpha})`;
-        ctx.fill();
-      });
-
-      // The large imperfect arc — gravitational field ring
-      // Centered on the canvas gravity well, slightly left
-      const arcCx = W * 0.46;
-      const arcCy = H * 0.5;
-      const arcOpacity = 0.13 + breathe * 0.06;
-
-      ctx.save();
-      ctx.translate(arcCx, arcCy);
-      ctx.rotate(arcAngle);
-
-      // Primary arc — broken, imperfect
-      ctx.beginPath();
-      ctx.arc(0, 0, arcR, 0.22, Math.PI * 1.88);
-      ctx.strokeStyle = `rgba(115,88,195,${arcOpacity})`;
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
-
-      // Secondary inner echo — offset slightly (wabi sabi asymmetry)
-      ctx.beginPath();
-      ctx.arc(7, 5, arcR * 0.84, 0.75, Math.PI * 2.2);
-      ctx.strokeStyle = `rgba(60,160,185,${arcOpacity * 0.42})`;
-      ctx.lineWidth = 0.55;
-      ctx.stroke();
-
-      // Tertiary faint outer suggestion
-      ctx.beginPath();
-      ctx.arc(-4, -3, arcR * 1.08, 1.5, Math.PI * 2.8);
-      ctx.strokeStyle = `rgba(90,60,150,${arcOpacity * 0.22})`;
-      ctx.lineWidth = 0.4;
-      ctx.stroke();
-
-      ctx.restore();
-
-      // Gravity well — the subtle glowing center point
-      const gwR = Math.min(W, H) * 0.055;
-      const gwGrad = ctx.createRadialGradient(arcCx, arcCy, 0, arcCx, arcCy, gwR);
-      gwGrad.addColorStop(0, `rgba(160,120,255,${0.18 + breathe * 0.1})`);
-      gwGrad.addColorStop(0.35, `rgba(100,70,200,${0.08 + breathe * 0.04})`);
-      gwGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = gwGrad;
-      ctx.beginPath();
-      ctx.arc(arcCx, arcCy, gwR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Tiny gravity well dot
-      ctx.beginPath();
-      ctx.arc(arcCx, arcCy, 2, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(200,160,255,${0.35 + breathe * 0.2})`;
-      ctx.fill();
-
-      animId = requestAnimationFrame(draw);
+      raf = requestAnimationFrame(draw);
     };
-
     draw();
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
-    };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
   }, []);
 
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
 }
 
+/* ─── Quantum Sphere — the living centerpiece ─────────────────────────────── */
+
+function QuantumSphere() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let raf: number;
+    let t = 0;
+
+    // Particles orbiting the sphere
+    const ORBS = 18;
+    const orbs = Array.from({ length: ORBS }, (_, i) => ({
+      angle: (i / ORBS) * Math.PI * 2,
+      dist: 0.52 + Math.random() * 0.18,   // fraction of sphere radius
+      speed: (0.004 + Math.random() * 0.006) * (Math.random() > .5 ? 1 : -1),
+      r: 0.7 + Math.random() * 1.0,
+      cyan: Math.random() > 0.75,
+    }));
+
+    const draw = () => {
+      t += 0.012;
+      const S = canvas.width;   // square canvas
+      const cx = S / 2, cy = S / 2;
+      const R = S * 0.34;        // primary sphere radius
+
+      ctx.clearRect(0, 0, S, S);
+
+      const breathScale = 1 + Math.sin(t * 0.45) * 0.025;
+
+      /* ── Outer halo layers ── */
+      const halo3 = ctx.createRadialGradient(cx, cy, R * 1.1, cx, cy, R * 2.2);
+      halo3.addColorStop(0, `rgba(109,60,240,${0.06 + Math.sin(t * .4) * 0.02})`);
+      halo3.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo3;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 2.2, 0, Math.PI * 2); ctx.fill();
+
+      const halo2 = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 1.45);
+      halo2.addColorStop(0, `rgba(139,92,246,${0.12 + Math.sin(t * .35) * 0.03})`);
+      halo2.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo2;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, Math.PI * 2); ctx.fill();
+
+      /* ── Mist ring around sphere ── */
+      const mistR = R * 1.12 * breathScale;
+      const mist = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, mistR);
+      mist.addColorStop(0, `rgba(183,148,246,${0.08 + Math.sin(t * .5) * 0.03})`);
+      mist.addColorStop(1, 'transparent');
+      ctx.fillStyle = mist;
+      ctx.beginPath(); ctx.arc(cx, cy, mistR, 0, Math.PI * 2); ctx.fill();
+
+      /* ── Primary sphere body ── */
+      const sR = R * breathScale;
+      const sphereGrad = ctx.createRadialGradient(cx - R * 0.22, cy - R * 0.22, 0, cx, cy, sR);
+      sphereGrad.addColorStop(0,   'rgba(183,148,246,0.95)');   // --c-lavender highlight
+      sphereGrad.addColorStop(0.28,'rgba(139,92,246,0.88)');    // --c-violet
+      sphereGrad.addColorStop(0.6, 'rgba(109,60,240,0.82)');    // --c-amethyst
+      sphereGrad.addColorStop(1,   'rgba(30,10,80,0.92)');      // deep shadow
+      ctx.fillStyle = sphereGrad;
+      ctx.beginPath(); ctx.arc(cx, cy, sR, 0, Math.PI * 2); ctx.fill();
+
+      /* ── Specular sheen ── */
+      const sheen = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.3, 0, cx - R * 0.1, cy - R * 0.1, R * 0.55);
+      sheen.addColorStop(0,   `rgba(255,255,255,${0.12 + Math.sin(t * .6) * 0.03})`);
+      sheen.addColorStop(0.5, 'rgba(220,200,255,0.04)');
+      sheen.addColorStop(1,   'transparent');
+      ctx.fillStyle = sheen;
+      ctx.beginPath(); ctx.arc(cx, cy, sR, 0, Math.PI * 2); ctx.fill();
+
+      /* ── Orbital arc A — elliptical, tilted ── */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.06);
+      ctx.scale(1, 0.32);
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 1.28, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(139,92,246,${0.28 + Math.sin(t * .4) * 0.08})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      // small dot on orbit A
+      const aX = Math.cos(t * 0.45) * R * 1.28;
+      const aY = Math.sin(t * 0.45) * R * 1.28;
+      ctx.beginPath(); ctx.arc(aX, aY, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(183,148,246,0.9)'; ctx.fill();
+      ctx.restore();
+
+      /* ── Orbital arc B — counter-rotating, different tilt ── */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-t * 0.038 + 0.9);
+      ctx.scale(0.3, 1);
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 1.22, 0.4, Math.PI * 1.85);
+      ctx.strokeStyle = `rgba(34,199,232,${0.18 + Math.sin(t * .5 + 1) * 0.06})`;
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      // small dot on orbit B
+      const bX = Math.cos(-t * 0.38 + 1.2) * R * 1.22;
+      const bY = Math.sin(-t * 0.38 + 1.2) * R * 1.22;
+      ctx.beginPath(); ctx.arc(bX, bY, 2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(34,199,232,0.85)'; ctx.fill();
+      ctx.restore();
+
+      /* ── Floating micro-orbs around the sphere ── */
+      orbs.forEach(orb => {
+        orb.angle += orb.speed;
+        const dist = orb.dist * R;
+        const ox = cx + Math.cos(orb.angle) * dist;
+        const oy = cy + Math.sin(orb.angle) * dist * 0.55; // slight ellipse
+        const a = 0.35 + Math.sin(orb.angle * 2 + t) * 0.2;
+        const col = orb.cyan ? '34,199,232' : '183,148,246';
+        ctx.beginPath(); ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${col},${a})`;
+        ctx.fill();
+      });
+
+      /* ── Inner core glow ── */
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.45);
+      core.addColorStop(0, `rgba(230,215,255,${0.22 + Math.sin(t * .7) * 0.07})`);
+      core.addColorStop(0.5,'rgba(183,148,246,0.08)');
+      core.addColorStop(1,  'transparent');
+      ctx.fillStyle = core;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.45, 0, Math.PI * 2); ctx.fill();
+
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={340}
+      height={340}
+      style={{ width: '100%', height: '100%', display: 'block' }}
+    />
+  );
+}
+
+/* ─── Portal Card ─────────────────────────────────────────────────────────── */
+
 interface PortalCardProps {
   symbol: string;
   title: string;
   description: string;
-  accentColor: string;
+  accentHex: string;
   accentRgb: string;
   onClick: () => void;
 }
 
-function PortalCard({ symbol, title, description, accentColor, accentRgb, onClick }: PortalCardProps) {
+function PortalCard({ symbol, title, description, accentHex, accentRgb, onClick }: PortalCardProps) {
   return (
     <button
       onClick={onClick}
-      className="group w-full text-left border rounded-sm px-5 py-4 transition-all duration-500 relative overflow-hidden"
+      className="group w-full text-left border rounded-sm px-5 py-4 relative overflow-hidden"
       style={{
-        borderColor: 'rgba(255,255,255,0.1)',
-        background: 'rgba(8,5,22,0.6)',
+        borderColor: 'rgba(139,92,246,0.15)',
+        background: 'rgba(10,6,26,0.65)',
+        transition: 'border-color 0.4s, background 0.4s, box-shadow 0.4s',
       }}
-      onMouseEnter={(e) => {
+      onMouseEnter={e => {
         const el = e.currentTarget;
-        el.style.borderColor = accentColor + '55';
-        el.style.background = `rgba(${accentRgb},0.07)`;
-        el.style.boxShadow = `0 0 18px rgba(${accentRgb},0.08), inset 0 0 12px rgba(${accentRgb},0.04)`;
+        el.style.borderColor = accentHex + '66';
+        el.style.background = `rgba(${accentRgb},0.08)`;
+        el.style.boxShadow = `0 0 22px rgba(${accentRgb},0.1), inset 0 0 16px rgba(${accentRgb},0.05)`;
       }}
-      onMouseLeave={(e) => {
+      onMouseLeave={e => {
         const el = e.currentTarget;
-        el.style.borderColor = 'rgba(255,255,255,0.1)';
-        el.style.background = 'rgba(8,5,22,0.6)';
+        el.style.borderColor = 'rgba(139,92,246,0.15)';
+        el.style.background = 'rgba(10,6,26,0.65)';
         el.style.boxShadow = 'none';
       }}
     >
-      {/* Left accent edge — field connection line */}
+      {/* Left field-connection accent line */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-[1px] transition-opacity duration-700 opacity-0 group-hover:opacity-100"
-        style={{ background: `linear-gradient(to bottom, transparent, rgba(${accentRgb},0.6), transparent)` }}
+        className="absolute left-0 top-3 bottom-3 w-[1px] opacity-0 group-hover:opacity-100"
+        style={{
+          background: `linear-gradient(to bottom, transparent, rgba(${accentRgb},0.7), transparent)`,
+          transition: 'opacity 0.4s',
+        }}
+      />
+      {/* Inner left glow on hover */}
+      <div
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-sm pointer-events-none"
+        style={{
+          background: `radial-gradient(ellipse at 0% 50%, rgba(${accentRgb},0.07) 0%, transparent 65%)`,
+          transition: 'opacity 0.5s',
+        }}
       />
 
-      {/* Subtle inner glow — appears on hover */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-sm"
-        style={{ background: `radial-gradient(ellipse at 0% 50%, rgba(${accentRgb},0.06) 0%, transparent 70%)` }}
-      />
-
-      <div className="relative flex items-start gap-3">
-        <span className="text-sm mt-px flex-shrink-0" style={{ color: accentColor + 'bb' }}>
+      <div className="relative flex items-start gap-3.5">
+        <span
+          className="text-sm mt-0.5 flex-shrink-0"
+          style={{ color: accentHex + 'cc', fontFamily: 'var(--font-ui)' }}
+        >
           {symbol}
         </span>
         <div>
           <div
-            className="text-[11px] font-bold tracking-[0.2em] mb-1.5"
-            style={{ color: 'rgba(255,255,255,0.85)' }}
+            className="text-[11px] font-semibold tracking-[0.2em] mb-1.5"
+            style={{ color: '#F3F2EF', fontFamily: 'var(--font-display)' }}
           >
             {title.toUpperCase()}
           </div>
-          <div className="text-[10px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.35)' }}>
+          <div
+            className="text-[10px] leading-relaxed"
+            style={{ color: '#666B7A', fontFamily: 'var(--font-ui)' }}
+          >
             {description}
           </div>
         </div>
@@ -300,93 +300,146 @@ function PortalCard({ symbol, title, description, accentColor, accentRgb, onClic
   );
 }
 
+/* ─── Main Gateway ────────────────────────────────────────────────────────── */
+
 export function VTPGateway() {
   const { setView } = useGameStore();
 
   return (
-    <div className="relative w-full h-full overflow-hidden" style={{ background: '#060410' }}>
-      <QuantumFieldBackground />
+    <div className="relative w-full h-full overflow-hidden" style={{ background: '#05060B' }}>
+      <FieldBackground />
 
-      {/* Asymmetric layout — title left, portal cards right */}
-      <div className="absolute inset-0 flex items-center z-10" style={{ paddingLeft: '7vw', paddingRight: '7vw' }}>
-        <div className="w-full flex items-center justify-between" style={{ gap: '4vw' }}>
+      {/*
+        Desktop:  [title · sphere · cards]  — 3 columns
+        Tablet:   [title / sphere / cards]  — reduce sphere, flex-col
+        Mobile:   [title / sphere / cards]  — small sphere, full-width cards
+      */}
+      <div className="absolute inset-0 z-10 flex items-center justify-center px-6 sm:px-10 lg:px-0">
 
-          {/* Left: Brand identity */}
+        {/* ── Desktop / Tablet layout ── */}
+        <div className="w-full max-w-6xl flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-0">
+
+          {/* Left: Brand + Title */}
           <motion.div
-            className="flex-shrink-0"
-            style={{ maxWidth: '42vw' }}
-            initial={{ opacity: 0, y: 10 }}
+            className="flex-shrink-0 text-center lg:text-left"
+            style={{ width: 'clamp(240px, 32vw, 400px)' }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
           >
+            {/* Eyebrow */}
             <div
-              className="mb-8 font-bold"
-              style={{ fontSize: '8px', letterSpacing: '0.55em', color: 'rgba(175,155,90,0.42)' }}
+              className="mb-6"
+              style={{
+                fontFamily: 'var(--font-ui)',
+                fontSize: '8px',
+                fontWeight: 700,
+                letterSpacing: '0.55em',
+                color: '#B89A3C',
+                opacity: 0.55,
+              }}
             >
               BLACK SWAN TRAPPER
             </div>
 
+            {/* Hero title */}
             <h1
-              className="font-black leading-[1.06] mb-7"
               style={{
-                fontSize: 'clamp(2rem, 3.8vw, 3.4rem)',
-                letterSpacing: '0.06em',
-                color: 'rgba(255,255,255,0.91)',
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.75rem, 3.4vw, 3rem)',
+                fontWeight: 800,
+                letterSpacing: '0.055em',
+                lineHeight: 1.06,
+                color: '#F3F2EF',
+                marginBottom: '1.5rem',
               }}
             >
               VOLATILITY<br />
-              {/* "TRANSMISSION" has a very subtle mist glow — alive, not heavy */}
               <span
                 style={{
-                  color: 'rgba(128,92,200,0.90)',
-                  textShadow: '0 0 40px rgba(110,70,200,0.28), 0 0 80px rgba(90,50,180,0.12)',
+                  color: '#8B5CF6',
+                  textShadow: '0 0 36px rgba(139,92,246,0.3), 0 0 72px rgba(109,60,240,0.12)',
                 }}
               >
                 TRANSMISSION
-              </span><br />
+              </span>
+              <br />
               PROTOCOL
             </h1>
 
-            <p style={{ fontSize: '10px', letterSpacing: '0.1em', lineHeight: '1.9', color: 'rgba(255,255,255,0.25)' }}>
+            {/* Subtitle */}
+            <p
+              style={{
+                fontFamily: 'var(--font-ui)',
+                fontSize: '10px',
+                letterSpacing: '0.1em',
+                lineHeight: 1.9,
+                color: '#666B7A',
+              }}
+            >
               Master the Greeks. Balance the Quadrants.<br />
               Transmit Equilibrium.
             </p>
 
-            <div className="mt-14" style={{ fontSize: '8px', letterSpacing: '0.42em', color: 'rgba(255,255,255,0.1)' }}>
+            {/* Version */}
+            <div
+              className="mt-10 hidden lg:block"
+              style={{
+                fontFamily: 'var(--font-ui)',
+                fontSize: '8px',
+                letterSpacing: '0.42em',
+                color: '#666B7A',
+                opacity: 0.45,
+              }}
+            >
               VTP v0.9.7 BETA
             </div>
           </motion.div>
 
-          {/* Right: Three portal cards */}
+          {/* Center: Quantum Sphere */}
           <motion.div
-            className="flex flex-col flex-shrink-0"
-            style={{ width: 'clamp(230px, 28vw, 310px)', gap: '10px' }}
+            className="flex-shrink-0 flex items-center justify-center"
+            style={{
+              width:  'clamp(160px, 22vw, 300px)',
+              height: 'clamp(160px, 22vw, 300px)',
+            }}
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 2.0, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <QuantumSphere />
+          </motion.div>
+
+          {/* Right: Portal cards */}
+          <motion.div
+            className="flex flex-col flex-shrink-0 w-full sm:w-auto"
+            style={{ width: 'clamp(220px, 26vw, 295px)', gap: '10px' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: 'easeOut' }}
+            transition={{ duration: 1.2, delay: 0.5, ease: 'easeOut' }}
           >
             <PortalCard
               symbol="◈"
               title="Enter Control Center"
               description="Monitor volatility, Greeks, quadrants, and protocol status."
-              accentColor="#9b6de0"
-              accentRgb="155,109,224"
+              accentHex="#8B5CF6"
+              accentRgb="139,92,246"
               onClick={() => setView('control-center')}
             />
             <PortalCard
               symbol="◯"
               title="Enter Still Water Basin"
               description="Enter the first training realm and begin calibration."
-              accentColor="#4ab8c8"
-              accentRgb="74,184,200"
+              accentHex="#22C7E8"
+              accentRgb="34,199,232"
               onClick={() => setView('still-water-basin')}
             />
             <PortalCard
               symbol="⟳"
               title="View Protocol States"
               description="Study the five elemental states and terrain logic."
-              accentColor="#b89a40"
-              accentRgb="184,154,64"
+              accentHex="#B89A3C"
+              accentRgb="184,154,60"
               onClick={() => setView('protocol-states')}
             />
           </motion.div>
@@ -394,10 +447,16 @@ export function VTPGateway() {
         </div>
       </div>
 
-      {/* Bottom mantra — barely visible */}
+      {/* Bottom mantra */}
       <div
-        className="absolute bottom-6 inset-x-0 text-center z-10"
-        style={{ fontSize: '8px', letterSpacing: '0.42em', color: 'rgba(255,255,255,0.09)' }}
+        className="absolute bottom-5 inset-x-0 text-center z-10"
+        style={{
+          fontFamily: 'var(--font-ui)',
+          fontSize: '8px',
+          letterSpacing: '0.42em',
+          color: '#666B7A',
+          opacity: 0.35,
+        }}
       >
         GAME FIRST &nbsp;·&nbsp; MOCK FIRST &nbsp;·&nbsp; BEHAVIOR FIRST
       </div>

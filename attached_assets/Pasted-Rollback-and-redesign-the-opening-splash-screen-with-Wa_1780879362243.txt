@@ -1,0 +1,133 @@
+Rollback and redesign the opening splash screen with Wabi Sabi restraint.
+
+The current splash screen is too cluttered, too decorative, and too amateur-looking.
+
+Do not add more glow, particles, rings, or visual noise.
+
+The splash screen should feel like a quiet threshold into a mysterious quantum field, not a full dashboard and not an arcade game menu.
+
+Design direction:
+Wabi Sabi Quantum Field.
+
+Core aesthetic:
+
+* minimal
+* dark
+* restrained
+* mysterious
+* premium
+* asymmetrical
+* mist-filled
+* spacious
+* cinematic
+* elegant
+* calm tension
+
+Important:
+The opening splash is not the control center.
+The opening splash is the threshold before the control center.
+
+Reduce visual clutter.
+
+Required visual changes:
+
+1. Reduce background noise
+
+   * fewer particles
+   * fewer rings
+   * no busy circular overload
+   * no dense sparkles
+   * no excessive glow
+
+2. Use negative space
+
+   * allow the screen to breathe
+   * do not fill every area
+   * keep the composition spacious
+
+3. Use one subtle quantum-field motif
+
+   * one imperfect large ring or field arc
+   * faint field lines
+   * soft mist
+   * slow breathing pulse
+   * very subtle gravitational center
+
+4. Improve layout hierarchy
+   Use a clean asymmetric layout:
+
+   Left side:
+
+   * BLACK SWAN TRAPPER
+   * VOLATILITY TRANSMISSION PROTOCOL
+   * short subtitle
+
+   Right side:
+
+   * three entrance cards
+
+5. Make the three entrance points clean and distinct
+   Use three refined portal cards:
+
+   Enter Control Center
+   Monitor volatility, Greeks, quadrants, and protocol status.
+
+   Enter Still Water Basin
+   Enter the first training realm and begin calibration.
+
+   View Protocol States
+   Study the five elemental states and terrain logic.
+
+6. Button/card design
+
+   * use thin borders
+   * muted glow only on hover
+   * no heavy neon blocks
+   * clear readable typography
+   * strong spacing between cards
+   * subtle accent color only
+
+7. Color direction
+   Base:
+
+   * near-black
+   * charcoal
+   * deep violet
+
+   Accents:
+
+   * muted purple
+   * dim cyan
+   * restrained gold
+
+   Avoid:
+
+   * saturated neon overload
+   * bright arcade colors
+   * excessive gradients
+
+8. Typography
+
+   * large title
+   * clean letter spacing
+   * fewer words
+   * no cramped text
+   * no tiny unreadable decorative lines
+
+9. Preserve English only.
+   Do not add Japanese.
+   Do not add multilingual content yet.
+
+10. Do not rebuild the app.
+    Do not add APIs.
+    Do not add database.
+    Do not add authentication.
+    Do not add broker integration.
+    Do not publish yet.
+
+Build objective:
+Create a refined, spacious, Wabi Sabi opening threshold that feels like the beginning of the Volatility Transmission Protocol game world.
+
+It should feel quiet, dangerous, intelligent, and mysterious.
+
+It should not feel like a cluttered sci-fi template.

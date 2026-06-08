@@ -1,0 +1,139 @@
+Refine the opening splash screen so it feels much more like a living quantum field and so the three main entry actions are more visually distinct.
+
+Do not rebuild the app.
+
+Do not add live APIs.
+
+Do not add authentication.
+
+Do not add database logic.
+
+Do not add broker integration.
+
+Do not publish yet.
+
+Target area:
+Refine the opening gateway / splash screen only.
+
+Primary design objective:
+The opening screen should feel like entering a mysterious, cinematic quantum field — not just a dark page with rings and buttons.
+
+Required design changes:
+
+1. Strengthen the quantum-field atmosphere
+
+The background and center composition should feel more like a living field of energy.
+
+Add or enhance:
+
+* flowing field lines
+* subtle waveform motion
+* interference ripples
+* particle drift with depth
+* faint node connections
+* mist / volumetric haze
+* breathing pulses
+* layered glow
+* a stronger energetic center
+
+The feel should be:
+
+* cosmic
+* mysterious
+* premium
+* intelligent
+* atmospheric
+* slightly alive
+* elegant, not noisy
+
+2. Improve the central field composition
+
+The central composition should feel like a gravity well or energetic command node.
+
+The current ring motif is fine as a base, but it needs more dimensionality and life.
+
+Make the center feel like:
+
+* a field core
+* a portal
+* a nonlinear intelligence zone
+* the energetic entry point into Volatility Transmission Protocol
+
+3. Make the three main menu actions much more distinct
+
+The current buttons need to read more clearly as important destinations or portals.
+
+Use three stronger command-gate / portal-style action blocks for:
+
+* Enter Control Center
+* Enter Still Water Basin
+* View Protocol States
+
+Each should have:
+
+* its own icon or symbolic marker
+* stronger visual separation
+* clearer hierarchy
+* stronger hover/active state
+* better readability
+* a short helper subtitle beneath the main label
+
+Suggested helper subtitles:
+
+Enter Control Center
+“Monitor volatility, Greeks, quadrants, and protocol status.”
+
+Enter Still Water Basin
+“Enter the first training realm and begin calibration.”
+
+View Protocol States
+“Study the five elemental states and terrain logic.”
+
+4. Improve visual hierarchy
+
+The eye path should feel intentional:
+
+* Black Swan Trapper identity
+* Volatility Transmission Protocol title
+* quantum-field core
+* three portal choices
+* subtle footer mantra
+
+5. Keep the style consistent
+
+Maintain:
+
+* dark background
+* premium aesthetic
+* futuristic feeling
+* Black Swan Trapper identity
+* English only
+
+6. Suggested color logic
+
+Use one main purple/violet quantum-field base, but allow subtle accent distinctions:
+
+* Control Center: violet / white
+* Still Water Basin: cyan / teal
+* Protocol States: amber / muted gold
+
+7. Interaction quality
+
+The portal buttons should feel alive:
+
+* pulse gently
+* glow subtly on hover
+* sharpen or brighten when focused
+* feel like important entry gates
+
+8. After implementation
+
+* run preview
+* show updated splash screen
+* confirm the three actions are more visually distinct
+* confirm the atmosphere feels more quantum-field-like
+* run type check
+* report exact files modified
+
+Build objective:
+Transform the splash gateway into a more atmospheric quantum-field command entrance and make the three main entry portals distinct, legible, and meaningful.

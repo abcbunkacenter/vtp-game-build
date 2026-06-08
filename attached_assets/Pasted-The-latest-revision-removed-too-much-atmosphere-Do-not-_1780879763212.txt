@@ -1,0 +1,82 @@
+The latest revision removed too much atmosphere.
+
+Do not keep the current flat/minimal version.
+
+The screen is now too empty, too sterile, and no longer feels like a living Volatility Transmission Protocol gateway.
+
+We need to restore the quantum-field atmosphere while keeping the clean Wabi Sabi layout.
+
+Do not return to the cluttered version.
+
+Do not add excessive particles, heavy neon, or arcade-style effects.
+
+Design target:
+Wabi Sabi Quantum Field.
+
+The screen should feel quiet, dangerous, mysterious, alive, and cinematic.
+
+Required correction:
+
+1. Keep the current asymmetric layout:
+
+   * title block on the left
+   * three portal cards on the right
+   * spacious negative space
+
+2. Restore atmospheric depth:
+
+   * soft purple quantum mist
+   * subtle energy haze behind the center field
+   * faint particle drift
+   * delicate field-line motion
+   * gentle waveform interference
+   * one large imperfect ring or orbital arc
+   * subtle glowing center point / gravity well
+
+3. Restore the “living field” feeling:
+   The background should breathe slowly.
+   The field should feel alive, but not busy.
+
+4. Increase visual richness behind the central empty area:
+   The middle of the screen should not feel dead.
+   Add a soft quantum-field core between the title and the portal cards.
+
+5. Preserve readability:
+   Do not put heavy particles directly behind the title or portal text.
+   Keep text clean and legible.
+
+6. Improve title atmosphere:
+   Add a very subtle glow or mist interaction around “Transmission,” but keep it elegant.
+
+7. Improve portal atmosphere:
+   The three entrance cards should feel like doors into the field.
+   Add subtle inner glow, hover pulse, and field-line connection toward the center.
+   Do not make them bulky or arcade-like.
+
+8. Color balance:
+   Base remains near-black.
+   Add restrained violet haze.
+   Add small cyan and muted gold accents only where useful.
+   Avoid saturated neon overload.
+
+9. Do not change the content structure.
+   Keep:
+
+   * Enter Control Center
+   * Enter Still Water Basin
+   * View Protocol States
+
+10. Do not add APIs.
+    Do not add database.
+    Do not add authentication.
+    Do not add broker integration.
+    Do not publish yet.
+
+Build objective:
+Restore the mysterious quantum-field atmosphere while preserving Wabi Sabi restraint.
+
+Visual law:
+Not empty.
+Not cluttered.
+Alive but quiet.
+One breath, one field, three doors.
